@@ -1,0 +1,152 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🌄 Full Screen Background (Online Image) */
+body{
+    min-height: 100vh;
+    background: url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63")
+    no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🧊 Glassmorphism Card */
+.card{
+    width: 90%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #0b0a0a;
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+/* 🔍 Search Bar */
+.search{
+    display: flex;
+    gap: 15px;
+}
+
+.search input{
+    border: 0;
+    outline: 0;
+    background: rgba(255,255,255,0.85);
+    color: #333;
+    padding: 10px 25px;
+    height: 55px;
+    border-radius: 30px;
+    flex: 1;
+    font-size: 18px;
+}
+
+.search input::placeholder{
+    color: #666;
+}
+
+.search button{
+    border: 0;
+    outline: 0;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search button:hover{
+    transform: scale(1.1);
+}
+
+.search button img{
+    width: 16px;
+}
+
+/* 🌦️ Weather Info */
+.weather-icon{
+    width: 160px;
+    margin-top: 30px;
+}
+
+.weather h1{
+    font-size: 70px;
+    font-weight: 500;
+}
+
+.weather h2{
+    font-size: 38px;
+    font-weight: 400;
+    margin-top: -5px;
+}
+
+/* 📊 Details */
+.details{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.col{
+    display: flex;
+    align-items: center;
+}
+
+.col img{
+    width: 40px;
+    margin-right: 10px;
+}
+
+.humidity, .wind{
+    font-size: 24px;
+    margin-top: -4px;
+}
+
+/* ✨ Animation */
+.weather{
+    display: none;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ❌ Error Message */
+.error{
+    display: none;
+    margin-top: 10px;
+    text-align: left;
+    font-size: 14px;
+    color: #ffdede;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 480px){
+    .weather h1{
+        font-size: 55px;
+    }
+
+    .weather h2{
+        font-size: 30px;
+    }
+
+    .details{
+        flex-direction: column;
+        gap: 20px;
+    }
+}
